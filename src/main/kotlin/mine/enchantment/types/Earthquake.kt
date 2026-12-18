@@ -1,11 +1,12 @@
 package mine.enchantment.types
 
+import mine.animation.*
 import mine.enchantment.*
 import mine.mine.*
-import mine.physics.*
 import org.bukkit.*
 import org.bukkit.block.*
 import org.bukkit.block.data.*
+import org.bukkit.entity.*
 import org.joml.*
 
 object Earthquake : AreaEnchantment("earthquake", "Terremoto", "<#C8834A>", Material.CRACKED_STONE_BRICKS, 15, 3.0) {
@@ -16,13 +17,13 @@ object Earthquake : AreaEnchantment("earthquake", "Terremoto", "<#C8834A>", Mate
   override fun area(mine: Mine, block: Block) =
     (-4..4).flatMap { x -> (-4..4).filter { z -> x * x + z * z <= 16 }.flatMap { z -> (0..1).map { y -> block.getRelative(x, -y, z) } } }
 
-  /** Each block jumps up later the farther it is, like a wave. */
-  override fun effect(origin: Block, broken: List<Pair<Block, BlockData>>) {
-    origin.world.playSound(origin.location, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 0.6f)
-    broken.limit(MAX).forEach { (block, data) ->
+  /** Blocks near the center jump higher, like a wave. */
+  override fun effect(player: Player, origin: Block, broken: List<Pair<Block, BlockData>>) {
+    player.playSound(origin.location, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 0.6f)
+    player.spawnParticle(Particle.BLOCK, origin.location.add(0.5, 1.0, 0.5), 60, 2.5, 0.2, 2.5, origin.blockData)
+    broken.pick(14).forEach { (block, data) ->
       val pos = block.center()
-      val wave = 14.0 - pos.distance(origin.center())
-      Physics.spawn(block.world, data, pos, Vector3d(0.0, wave, 0.0).add(random(1.0)), random(3.0))
+      Animator.spawn(player, data, pos, Animator.arc(pos, Vector3d(0.0, 13.0 - pos.distance(origin.center()), 0.0)), random(2.0))
     }
   }
 }

@@ -4,6 +4,7 @@ import mine.mine.*
 import org.bukkit.*
 import org.bukkit.block.*
 import org.bukkit.block.data.*
+import org.bukkit.entity.*
 
 /** Enchant that breaks extra blocks of the mine when it activates. */
 abstract class AreaEnchantment(
@@ -14,5 +15,5 @@ abstract class AreaEnchantment(
   abstract fun area(mine: Mine, block: Block): List<Block>
 
   /** Visual effect played with the blocks that were broken. */
-  open fun effect(origin: Block, broken: List<Pair<Block, BlockData>>) {}
+  open fun effect(player: Player, origin: Block, broken: List<Pair<Block, BlockData>>) {}
 }

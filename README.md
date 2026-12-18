@@ -16,7 +16,7 @@ A small mining system for Paper, written in Kotlin.
 | Meteoro | A giant magma block falls from the sky and opens a crater |
 | Tornado | Blocks spiral up around you and fly away |
 
-Flying blocks use a small rigid body engine (`mine.physics`) rendered with block displays: they spin, bounce off the mine and disappear a few seconds after landing.
+Flying blocks are block displays shown only to the miner. The server sends a keyframe every 3 ticks and the client interpolates between them, so effects stay smooth without per-tick updates.
 
 ## Commands
 
@@ -38,7 +38,7 @@ Flying blocks use a small rigid body engine (`mine.physics`) rendered with block
 | `mine.graphical` | Enchantments menu and action bar |
 | `mine.listener` | Mining, books and world rules |
 | `mine.mine` | Void world, private mines, level and prestige |
-| `mine.physics` | Rigid body engine for flying blocks |
+| `mine.animation` | Keyframed flying blocks |
 | `mine.util` | Text helpers |
 
 Requires Paper 1.21.11+ and Java 21.

@@ -60,7 +60,7 @@ object MineListener : Listener {
     val broken = mine.breakAll(listOf(event.block)).toMutableList()
     EnchantmentManager.registry.values.filterIsInstance<AreaEnchantment>().filter { it.roll(pickaxe) }.forEach {
       val hit = mine.breakAll(it.area(mine, event.block))
-      it.effect(event.block, hit)
+      it.effect(player, event.block, hit)
       broken += hit
     }
 

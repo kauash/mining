@@ -39,7 +39,7 @@ object MineCommand : TabExecutor {
       ?: return player.sendMessage(mm("<red>Use: /mine start <${EnchantmentManager.registry.keys.joinToString("|")}>."))
     val block = player.getTargetBlockExact(64) ?: return player.sendMessage(mm("<red>Olhe para um bloco da mina."))
     val mine = MineManager.mine(player)
-    enchantment.effect(block, mine.breakAll(enchantment.area(mine, block) + block))
+    enchantment.effect(player, block, mine.breakAll(enchantment.area(mine, block) + block))
   }
 
   override fun onTabComplete(sender: CommandSender, command: Command, alias: String, args: Array<out String>) = when (args.size) {
