@@ -11,7 +11,7 @@ A small mining system for Paper, written in Kotlin.
 | Enchant | Effect |
 |---|---|
 | Explosão | Blows up a 5x5 area and throws the blocks away |
-| Perfurador | Breaks the whole layer of the mine |
+| Perfurador | Breaks the layer around you, up to 12 blocks away |
 | Terremoto | The ground around you jumps up in a wave |
 | Meteoro | A giant magma block falls from the sky and opens a crater |
 | Tornado | Blocks spiral up around you and fly away |

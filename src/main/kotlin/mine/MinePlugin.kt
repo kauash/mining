@@ -21,9 +21,13 @@ class MinePlugin : JavaPlugin() {
     getCommand("prestige")!!.setExecutor(PrestigeCommand)
     server.scheduler.runTaskTimer(this, ActionBar::tick, 2, 2)
     server.scheduler.runTaskTimer(this, Animator::tick, 1, 1)
+    server.scheduler.runTaskTimer(this, BlockQueue::tick, 1, 1)
   }
 
-  override fun onDisable() = Animator.clear()
+  override fun onDisable() {
+    Animator.clear()
+    Bukkit.getOnlinePlayers().forEach(MineLevel::save)
+  }
 }
 
 /** Key in the plugin namespace. */

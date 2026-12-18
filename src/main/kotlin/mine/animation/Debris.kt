@@ -10,6 +10,7 @@ import org.joml.*
  */
 class Debris(
   val display: BlockDisplay,
+  val owner: java.util.UUID,
   private val origin: Vector3d,
   private val path: (Double) -> Vector3d,
   private val spin: Vector3d,
