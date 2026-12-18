@@ -21,9 +21,9 @@ object Earthquake : AreaEnchantment("earthquake", "Terremoto", "<#C8834A>", Mate
   override fun effect(player: Player, origin: Block, broken: List<Pair<Block, BlockData>>) {
     player.playSound(origin.location, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 0.6f)
     player.spawnParticle(Particle.BLOCK, origin.location.add(0.5, 1.0, 0.5), 60, 2.5, 0.2, 2.5, origin.blockData)
-    broken.pick(14).forEach { (block, data) ->
+    broken.filter { it.first.location.distanceSquared(origin.location) >= 4 }.pick(10).forEach { (block, data) ->
       val pos = block.center()
-      Animator.spawn(player, data, pos, Animator.arc(pos, Vector3d(0.0, 13.0 - pos.distance(origin.center()), 0.0)), random(2.0))
+      Animator.throwBlock(player, data, pos, Vector3d(0.0, 11.0 - pos.distance(origin.center()), 0.0))
     }
   }
 }

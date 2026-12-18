@@ -18,18 +18,16 @@ object Explosion : AreaEnchantment("explosion", "Explosão", "<#FF5555>", Materi
 
   /** A few blocks are thrown away from the center. */
   override fun effect(player: Player, origin: Block, broken: List<Pair<Block, BlockData>>) {
-    player.spawnParticle(Particle.EXPLOSION_EMITTER, origin.location, 1)
+    player.spawnParticle(Particle.EXPLOSION, origin.location.add(0.5, 0.5, 0.5), 3, 1.0, 1.0, 1.0)
     player.playSound(origin.location, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1f)
     broken.pick(14).forEach { (block, data) ->
       val pos = block.center()
-      Animator.spawn(player, data, pos, Animator.arc(pos, pos.away(origin.center(), 7.0).add(0.0, 6.0, 0.0)), random(8.0))
+      Animator.throwBlock(player, data, pos, pos.away(origin.center(), 5.0).add(0.0, 8.0, 0.0))
     }
   }
 }
 
 fun Block.center() = Vector3d(x + 0.5, y + 0.5, z + 0.5)
-
-fun random(scale: Double) = Vector3d(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).mul(scale * 2)
 
 /** Direction from [from] to this point with length [length]; straight up when both points are the same. */
 fun Vector3d.away(from: Vector3d, length: Double): Vector3d {

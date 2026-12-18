@@ -23,7 +23,7 @@ object Tornado : AreaEnchantment("tornado", "Tornado", "<#D8E6F0>", Material.WIN
     val center = origin.center()
     player.playSound(origin.location, Sound.ENTITY_BREEZE_WIND_BURST, 1f, 0.6f)
     player.spawnParticle(Particle.GUST_EMITTER_LARGE, origin.location.add(0.5, 2.0, 0.5), 1)
-    broken.pick(14).forEach { (block, data) ->
+    broken.pick(10).forEach { (block, data) ->
       val pos = block.center()
       val start = atan2(pos.z - center.z, pos.x - center.x)
       val radius = hypot(pos.x - center.x, pos.z - center.z) + 0.5
@@ -32,7 +32,7 @@ object Tornado : AreaEnchantment("tornado", "Tornado", "<#D8E6F0>", Material.WIN
         val r = radius + 1.5 * t
         Vector3d(center.x + r * cos(angle), pos.y + 5 * t, center.z + r * sin(angle))
       }
-      Animator.spawn(player, data, pos, path, random(4.0), 40, 0.8f, lands = false)
+      Animator.spawn(player, data, pos, path, 36, 0.8f)
     }
   }
 }
