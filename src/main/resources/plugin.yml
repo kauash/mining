@@ -1,6 +1,6 @@
-name: Mine
+name: Mining
 version: ${version}
-main: mine.MinePlugin
+main: mining.MiningPlugin
 api-version: '1.21'
 libraries:
   - org.jetbrains.kotlin:kotlin-stdlib:2.4.0
@@ -11,5 +11,5 @@ commands:
   prestige:
     aliases: [prestigio]
 permissions:
-  mine.admin:
+  mining.admin:
     default: op

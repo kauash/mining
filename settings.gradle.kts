@@ -1,1 +1,1 @@
-rootProject.name = "mine"
+rootProject.name = "mining"

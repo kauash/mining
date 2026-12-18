@@ -2,7 +2,7 @@ plugins {
   kotlin("jvm") version "2.4.0"
 }
 
-group = "mine"
+group = "mining"
 version = "1.0.0"
 
 repositories {
@@ -21,4 +21,4 @@ tasks.processResources {
   filesMatching("plugin.yml") { expand("version" to project.version) }
 }
 
-tasks.jar { archiveFileName.set("Mine-${project.version}.jar") }
+tasks.jar { archiveFileName.set("Mining-${project.version}.jar") }

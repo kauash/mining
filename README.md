@@ -1,4 +1,4 @@
-# Mine
+# Mining
 
 A small mining system for Paper, written in Kotlin.
 
@@ -24,21 +24,21 @@ Flying blocks are block displays shown only to the miner. The server sends a key
 |---|---|
 | `/mina reset` | Refill your mine |
 | `/prestigio` | Grow the mine at level 10 |
-| `/mine book <player> <book> <amount>` | Give enchant books (`mine.admin`) |
-| `/mine start <enchant>` | Play an enchant on the block you look at (`mine.admin`) |
+| `/mine book <player> <book> <amount>` | Give enchant books (`mining.admin`) |
+| `/mine start <enchant>` | Play an enchant on the block you look at (`mining.admin`) |
 
 ## Packages
 
 | Package | Contents |
 |---|---|
-| `mine.command` | Commands |
-| `mine.enchantment` | Enchantment base, area enchantments and the registry |
-| `mine.enchantment.types` | One object per enchantment |
-| `mine.items` | Pickaxe and enchantment books |
-| `mine.graphical` | Enchantments menu and action bar |
-| `mine.listener` | Mining, books and world rules |
-| `mine.mine` | Void world, private mines, level and prestige |
-| `mine.animation` | Keyframed flying blocks |
-| `mine.util` | Text helpers |
+| `mining.command` | Commands |
+| `mining.enchantment` | Enchantment base, area enchantments and the registry |
+| `mining.enchantment.types` | One object per enchantment |
+| `mining.items` | Pickaxe and enchantment books |
+| `mining.graphical` | Enchantments menu and action bar |
+| `mining.listener` | Mining, books and world rules |
+| `mining.mine` | Void world, private mines, level and prestige |
+| `mining.animation` | Keyframed flying blocks |
+| `mining.util` | Text helpers |
 
 Requires Paper 1.21.11+ and Java 21.
