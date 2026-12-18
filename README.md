@@ -1,44 +1,44 @@
 # Mining
 
-A small mining system for Paper, written in Kotlin.
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
+![Paper](https://img.shields.io/badge/Paper-1.21.11-F7CF0D)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-- Every player gets a private mine and an unbreakable pickaxe with infinite efficiency. The pickaxe cannot be dropped.
-- Mining gives XP. The mine goes from level 0 to 10, and `/prestigio` at level 10 makes the mine bigger, with no size limit.
-- Books drop while mining. Drag a book over the pickaxe to raise an enchant, up to level 10.
-- The mine starts as stone and unlocks a new ore at every level.
-- 70% of the mine broken refills it. Players fly, never get hungry and mobs never spawn.
+A compact mining plugin for Paper. Every player gets a private mine that grows forever,
+and pickaxe enchantments turn the blocks into effects that fly, spin and fall.
 
-| Enchant | Effect |
-|---|---|
-| Explosão | Blows up a 5x5 area and throws the blocks away |
-| Perfurador | Breaks the layer around you, up to 12 blocks away |
-| Terremoto | The ground around you jumps up in a wave |
-| Meteoro | A giant magma block falls from the sky and opens a crater |
-| Tornado | Blocks spiral up around you and fly away |
+## Features
 
-Flying blocks are block displays shown only to the miner. The server sends a keyframe every 3 ticks and the client interpolates between them, so effects stay smooth without per-tick updates.
+- **Private mines.** One per player, in a void world. Stone at first, then a new ore at every level.
+- **Levels and prestige.** Levels 0 to 10. `/prestigio` makes the mine bigger, with no size limit.
+- **Enchantment books.** Books drop while mining. Drag a book over the pickaxe to level up an enchantment, up to level 10.
+- **Visual enchantments.** Explosion, Piercer, Earthquake, Meteor and Tornado.
+- **Built to scale.** Tested with 400 mines building and 400 blocks broken per tick, averaging under 4 ms per tick.
 
-## Commands
+## Quick start
+
+Requires Java 21 and a Paper 1.21.11+ server.
+
+```
+./gradlew build
+```
+
+Copy `build/libs/Mining-1.0.0.jar` to `plugins/` and start the server.
 
 | Command | Description |
 |---|---|
 | `/mina reset` | Refill your mine |
 | `/prestigio` | Grow the mine at level 10 |
-| `/mine book <player> <book> <amount>` | Give enchant books (`mining.admin`) |
-| `/mine start <enchant>` | Play an enchant on the block you look at (`mining.admin`) |
+| `/mine book <player> <book> <amount>` | Give enchantment books (`mining.admin`) |
+| `/mine start <enchantment>` | Play an enchantment on the block you look at (`mining.admin`) |
 
-## Packages
+## How it works, in short
 
-| Package | Contents |
-|---|---|
-| `mining.command` | Commands |
-| `mining.enchantment` | Enchantment base, area enchantments and the registry |
-| `mining.enchantment.types` | One object per enchantment |
-| `mining.items` | Pickaxe and enchantment books |
-| `mining.graphical` | Enchantments menu and action bar |
-| `mining.listener` | Mining, books and world rules |
-| `mining.mine` | Void world, private mines, level and prestige |
-| `mining.animation` | Keyframed flying blocks |
-| `mining.util` | Text helpers |
+1. **Mines** live in a void world, one slot per player. Building and refilling go through a block queue capped at 6,000 blocks per tick, so even a huge mine never freezes the server.
+2. **Enchantments** are objects in `enchantment/types`. An `AreaEnchantment` returns the blocks it breaks and plays its effect with them.
+3. **Flying blocks** are block displays shown only to the miner. The server sends a keyframe every 3 ticks and the client interpolates the motion, so effects stay smooth at almost no cost.
+4. **Progress** is kept in memory while the player is online and saved on the player when they level up or leave.
 
-Requires Paper 1.21.11+ and Java 21.
+## License
+
+MIT
