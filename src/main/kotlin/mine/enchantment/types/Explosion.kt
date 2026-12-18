@@ -20,14 +20,26 @@ object Explosion : AreaEnchantment("explosion", "Explosão", "<#FF5555>", Materi
     val center = origin.center()
     origin.world.spawnParticle(Particle.EXPLOSION_EMITTER, origin.location, 1)
     origin.world.playSound(origin.location, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1f)
-    broken.forEach { (block, data) ->
+    broken.limit(MAX).forEach { (block, data) ->
       val pos = block.center()
-      val out = Vector3d(pos).sub(center).normalize(9.0).add(0.0, 5.0, 0.0)
+      val out = pos.away(center, 9.0).add(0.0, 5.0, 0.0)
       Physics.spawn(block.world, data, pos, out, random(6.0))
     }
   }
 }
 
+/** Most flying blocks one effect can create. */
+const val MAX = 60
+
 fun Block.center() = Vector3d(x + 0.5, y + 0.5, z + 0.5)
 
 fun random(scale: Double) = Vector3d(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).mul(scale * 2)
+
+/** Direction from [from] to this point with length [length]; straight up when both points are the same. */
+fun Vector3d.away(from: Vector3d, length: Double): Vector3d {
+  val dir = Vector3d(this).sub(from)
+  return if (dir.lengthSquared() < 1e-6) Vector3d(0.0, length, 0.0) else dir.normalize(length)
+}
+
+/** Keeps at most [max] random entries, so a big effect never floods the server with entities. */
+fun <T> List<T>.limit(max: Int) = if (size <= max) this else shuffled().take(max)

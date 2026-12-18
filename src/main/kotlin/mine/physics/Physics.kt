@@ -16,7 +16,7 @@ object Physics {
   private val bodies = ArrayList<Body>()
   private const val STEPS = 3
   private const val GRAVITY = 22.0
-  private const val MAX_BODIES = 500
+  private const val MAX_BODIES = 250
 
   fun spawn(world: World, data: BlockData, pos: Vector3d, vel: Vector3d, spin: Vector3d, size: Double = 1.0, swirl: Vector3d? = null) {
     if (bodies.size >= MAX_BODIES) bodies.removeFirst().display.remove()
@@ -31,6 +31,13 @@ object Physics {
     bodies += Body(display, Vector3d(pos), vel, spin, size, swirl).also(::render)
   }
 
+  /** Spawns and removes one body at startup, so the first real effect does not pay the class loading. */
+  fun warmUp(world: World) {
+    spawn(world, Material.STONE.createBlockData(), Vector3d(0.0, 300.0, 0.0), Vector3d(), Vector3d())
+    repeat(3) { tick() }
+    clear()
+  }
+
   fun clear() = bodies.forEach { it.display.remove() }.also { bodies.clear() }
 
   fun tick() {
@@ -38,13 +45,14 @@ object Physics {
     repeat(STEPS) { bodies.forEach { step(it, dt) } }
     bodies.removeIf { body ->
       body.rest = if (body.vel.lengthSquared() < 0.1) body.rest + 1 else 0
-      (body.rest > 40 || ++body.age > 200).also { if (it) body.display.remove() else render(body) }
+      (body.rest > 40 || ++body.age > 200 || !body.pos.isFinite).also { if (it) body.display.remove() else render(body) }
     }
   }
 
   private fun step(body: Body, dt: Double) {
     body.swirl?.takeIf { body.age < 30 }?.let { center ->
       val arm = Vector3d(body.pos).sub(center).setComponent(1, 0.0)
+      if (arm.lengthSquared() < 1e-6) arm.set(0.1, 0.0, 0.0)
       body.vel.fma(dt, Vector3d(-arm.z, 0.0, arm.x).normalize(18.0).fma(-2.0, arm).add(0.0, 14.0, 0.0))
     }
     body.vel.y -= GRAVITY * dt

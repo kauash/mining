@@ -20,6 +20,7 @@ class MinePlugin : JavaPlugin() {
     getCommand("mine")!!.setExecutor(MineCommand)
     getCommand("prestige")!!.setExecutor(PrestigeCommand)
     server.scheduler.runTaskTimer(this, ActionBar::tick, 2, 2)
+    Physics.warmUp(MineManager.world)
     server.scheduler.runTaskTimer(this, Physics::tick, 1, 1)
   }
 

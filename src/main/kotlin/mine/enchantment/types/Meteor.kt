@@ -26,8 +26,8 @@ object Meteor : AreaEnchantment("meteor", "Meteoro", "<#FF7A1A>", Material.MAGMA
       origin.world.spawnParticle(Particle.EXPLOSION_EMITTER, origin.location, 2)
       origin.world.spawnParticle(Particle.LAVA, origin.location, 40, 2.0, 1.0, 2.0)
       origin.world.playSound(origin.location, Sound.ENTITY_GENERIC_EXPLODE, 1f, 0.6f)
-      broken.forEach { (block, data) ->
-        val out = block.center().sub(origin.center()).normalize(6.0).add(0.0, 10.0, 0.0)
+      broken.limit(MAX).forEach { (block, data) ->
+        val out = block.center().away(origin.center(), 6.0).add(0.0, 10.0, 0.0)
         Physics.spawn(block.world, data, block.center(), out, random(8.0))
       }
     }, 18)

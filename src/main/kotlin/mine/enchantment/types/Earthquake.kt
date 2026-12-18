@@ -19,7 +19,7 @@ object Earthquake : AreaEnchantment("earthquake", "Terremoto", "<#C8834A>", Mate
   /** Each block jumps up later the farther it is, like a wave. */
   override fun effect(origin: Block, broken: List<Pair<Block, BlockData>>) {
     origin.world.playSound(origin.location, Sound.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 0.6f)
-    broken.forEach { (block, data) ->
+    broken.limit(MAX).forEach { (block, data) ->
       val pos = block.center()
       val wave = 14.0 - pos.distance(origin.center())
       Physics.spawn(block.world, data, pos, Vector3d(0.0, wave, 0.0).add(random(1.0)), random(3.0))

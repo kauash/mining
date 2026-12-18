@@ -19,6 +19,6 @@ object Tornado : AreaEnchantment("tornado", "Tornado", "<#D8E6F0>", Material.WIN
   override fun effect(origin: Block, broken: List<Pair<Block, BlockData>>) {
     origin.world.playSound(origin.location, Sound.ENTITY_BREEZE_WIND_BURST, 1f, 0.6f)
     origin.world.spawnParticle(Particle.GUST_EMITTER_LARGE, origin.location.add(0.5, 2.0, 0.5), 1)
-    broken.forEach { (block, data) -> Physics.spawn(block.world, data, block.center(), random(1.0), random(5.0), swirl = origin.center()) }
+    broken.limit(MAX).forEach { (block, data) -> Physics.spawn(block.world, data, block.center(), random(1.0), random(5.0), swirl = origin.center()) }
   }
 }
