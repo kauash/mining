@@ -12,7 +12,6 @@ object MineManager {
   lateinit var world: World
   private val mines = HashMap<UUID, Mine>()
   private val slotKey by lazy { key("slot") }
-  private val builtKey by lazy { key("built") }
 
   fun initialize() {
     world = WorldCreator("mines").generator(object : ChunkGenerator() {}).createWorld()!!.apply {
@@ -23,15 +22,12 @@ object MineManager {
     }
   }
 
-  /** The player's mine. It is only built when its size changes; the world keeps it between restarts. */
+  /** The player's mine. It is built only when the world does not have it yet. */
   fun mine(player: Player): Mine {
     val radius = 4 + 2 * MineLevel.prestige(player)
     mines[player.uniqueId]?.takeIf { it.radius == radius }?.let { return it }
     val mine = Mine(world, slot(player) * SPACING, radius).apply { tier = MineLevel.tier(player) }
-    if (player.persistentDataContainer.get(builtKey, INTEGER) != radius) {
-      mine.build()
-      player.persistentDataContainer.set(builtKey, INTEGER, radius)
-    }
+    if (!mine.built) mine.build()
     return mine.also { mines[player.uniqueId] = it }
   }
 
