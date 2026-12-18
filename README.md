@@ -35,4 +35,4 @@ A small mining system for Paper, written in Kotlin.
 | `mine.mine` | Void world, private mines, level and prestige |
 | `mine.util` | Text helpers |
 
-Requires Paper 1.21.11+ and Java 21..
+Requires Paper 1.21.11+ and Java 21.
