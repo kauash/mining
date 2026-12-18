@@ -19,11 +19,9 @@ and pickaxe enchantments turn the blocks into effects that fly, spin and fall.
 
 Requires Java 21 and a Paper 1.21.11+ server.
 
-```
-./gradlew build
-```
+[Download the latest release](https://github.com/kauash/mining/releases/latest) and copy `Mining-1.0.0.jar` to `plugins/`.
 
-Copy `build/libs/Mining-1.0.0.jar` to `plugins/` and start the server.
+To build it yourself, run `./gradlew build` and use `build/libs/Mining-1.0.0.jar`.
 
 | Command | Description |
 |---|---|
