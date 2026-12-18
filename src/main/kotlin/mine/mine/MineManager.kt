@@ -25,7 +25,7 @@ object MineManager {
   fun mine(player: Player): Mine {
     val radius = 4 + 2 * MineLevel.prestige(player)
     mines[player.uniqueId]?.takeIf { it.radius == radius }?.let { return it }
-    return Mine(world, slot(player) * SPACING, radius).also { it.build(); mines[player.uniqueId] = it }
+    return Mine(world, player.uniqueId, slot(player) * SPACING, radius).also { it.build(); mines[player.uniqueId] = it }
   }
 
   fun join(player: Player) {

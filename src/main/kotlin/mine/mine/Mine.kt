@@ -2,9 +2,11 @@ package mine.mine
 
 import org.bukkit.*
 import org.bukkit.block.*
+import org.bukkit.block.data.*
+import java.util.*
 
 /** Private mine of one player. It refills itself when 70% of it is broken. */
-class Mine(val world: World, private val centerX: Int, val radius: Int) {
+class Mine(val world: World, private val owner: UUID, private val centerX: Int, val radius: Int) {
   private val top = 100
   private val bottom = top - DEPTH + 1
   private val size = (radius * 2 + 1).let { it * it * DEPTH }
@@ -17,13 +19,13 @@ class Mine(val world: World, private val centerX: Int, val radius: Int) {
 
   fun layer(y: Int) = (-radius..radius).flatMap { x -> (-radius..radius).map { z -> world.getBlockAt(centerX + x, y, z) } }
 
-  /** Breaks every block of [blocks] that is inside the mine and returns how many were broken. */
-  fun breakAll(blocks: Collection<Block>): Int {
-    val inside = blocks.filter { contains(it) && !it.type.isAir }
-    inside.forEach { it.setType(Material.AIR, false) }
+  /** Breaks the blocks of [blocks] that are inside the mine and returns them with their old data. */
+  fun breakAll(blocks: Collection<Block>): List<Pair<Block, BlockData>> {
+    val inside = blocks.distinct().filter { contains(it) && !it.type.isAir }.map { it to it.blockData }
+    inside.forEach { it.first.setType(Material.AIR, false) }
     broken += inside.size
     if (broken >= size * REFILL_AT) fill()
-    return inside.size
+    return inside
   }
 
   /** Walls, floor and the platform around the mine, then the ores. */
@@ -45,18 +47,19 @@ class Mine(val world: World, private val centerX: Int, val radius: Int) {
       .forEach { it.teleport(Location(world, centerX + 0.5, top + 4.0, 0.5)) }
   }
 
+  /** Stone, plus one new ore for every level the owner has reached. */
   private fun ore(): Material {
-    var roll = Math.random() * ORES.values.sum()
-    return ORES.entries.first { roll -= it.value; roll <= 0 }.key
+    val unlocked = ORES.take(1 + (Bukkit.getPlayer(owner)?.let(MineLevel::tier) ?: 0))
+    return if (Math.random() < 0.5) unlocked.first() else unlocked.random()
   }
 
   companion object {
     private const val DEPTH = 30
     private const val PLATFORM = 4
     private const val REFILL_AT = 0.7
-    private val ORES = mapOf(
-      Material.STONE to 55.0, Material.ANDESITE to 15.0, Material.COAL_ORE to 10.0, Material.IRON_ORE to 8.0,
-      Material.GOLD_ORE to 5.0, Material.REDSTONE_ORE to 4.0, Material.DIAMOND_ORE to 2.0, Material.EMERALD_ORE to 1.0,
+    private val ORES = listOf(
+      Material.STONE, Material.COBBLESTONE, Material.COAL_ORE, Material.COPPER_ORE, Material.IRON_ORE, Material.LAPIS_ORE,
+      Material.REDSTONE_ORE, Material.GOLD_ORE, Material.DIAMOND_ORE, Material.EMERALD_ORE, Material.ANCIENT_DEBRIS,
     )
   }
 }

@@ -1,7 +1,6 @@
 package mine.listener
 
 import mine.enchantment.*
-import mine.enchantment.types.*
 import mine.graphical.*
 import mine.items.*
 import mine.mine.*
@@ -15,6 +14,7 @@ import org.bukkit.event.inventory.*
 import org.bukkit.event.player.*
 
 object MineListener : Listener {
+  private const val BOOK_CHANCE = 0.015
 
   @EventHandler
   fun onJoin(event: PlayerJoinEvent) {
@@ -57,17 +57,19 @@ object MineListener : Listener {
       return
     }
     event.isCancelled = true
-    val area = EnchantmentManager.registry.values.filterIsInstance<AreaEnchantment>()
-      .filter { it.roll(pickaxe) }.flatMap { it.area(mine, event.block) }
-    val blocks = mine.breakAll(area + event.block)
-    val xp = if (Experience.roll(pickaxe)) blocks * 2 else blocks
+    val broken = mine.breakAll(listOf(event.block)).toMutableList()
+    EnchantmentManager.registry.values.filterIsInstance<AreaEnchantment>().filter { it.roll(pickaxe) }.forEach {
+      val hit = mine.breakAll(it.area(mine, event.block))
+      it.effect(event.block, hit)
+      broken += hit
+    }
 
-    if (Miner.roll(pickaxe)) {
+    if (Math.random() < BOOK_CHANCE) {
       val enchantment = EnchantmentManager.registry.values.random()
       player.inventory.addItem(EnchantmentBook.create(enchantment)).values.forEach { player.world.dropItem(player.location, it) }
       player.sendMessage(mm("${enchantment.color}+1 livro de ${enchantment.name}."))
     }
-    if (MineLevel.addXp(player, xp)) player.sendMessage(mm("<light_purple><bold>GG!</bold> Sua mina subiu para o nível ${MineLevel.level(player)}."))
+    if (MineLevel.addXp(player, broken.size)) player.sendMessage(mm("<light_purple><bold>GG!</bold> Sua mina subiu para o nível ${MineLevel.level(player)}."))
   }
 
   /** Drag a book over the pickaxe to enchant it. */

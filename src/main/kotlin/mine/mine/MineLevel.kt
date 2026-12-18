@@ -15,6 +15,7 @@ object MineLevel {
   fun xp(player: Player) = player[xpKey]
   fun prestige(player: Player) = player[prestigeKey]
   fun isMax(player: Player) = level(player) >= MAX
+  fun tier(player: Player) = level(player) + prestige(player)
   fun needed(player: Player) = 100 * (level(player) + 1) * (prestige(player) + 1)
 
   /** Adds XP and returns true on level up. */

@@ -4,6 +4,7 @@ import mine.command.*
 import mine.graphical.*
 import mine.listener.*
 import mine.mine.*
+import mine.physics.*
 import org.bukkit.*
 import org.bukkit.plugin.java.*
 
@@ -19,7 +20,10 @@ class MinePlugin : JavaPlugin() {
     getCommand("mine")!!.setExecutor(MineCommand)
     getCommand("prestige")!!.setExecutor(PrestigeCommand)
     server.scheduler.runTaskTimer(this, ActionBar::tick, 2, 2)
+    server.scheduler.runTaskTimer(this, Physics::tick, 1, 1)
   }
+
+  override fun onDisable() = Physics.clear()
 }
 
 /** Key in the plugin namespace. */
