@@ -18,7 +18,7 @@ class MinePlugin : JavaPlugin() {
     server.pluginManager.registerEvents(MineListener, this)
     getCommand("mine")!!.setExecutor(MineCommand)
     getCommand("prestige")!!.setExecutor(PrestigeCommand)
-    server.scheduler.runTaskTimer(this, ActionBar::tick, 20, 20)
+    server.scheduler.runTaskTimer(this, ActionBar::tick, 2, 2)
   }
 }
 

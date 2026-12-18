@@ -68,7 +68,6 @@ object MineListener : Listener {
       player.sendMessage(mm("${enchantment.color}+1 livro de ${enchantment.name}."))
     }
     if (MineLevel.addXp(player, xp)) player.sendMessage(mm("<light_purple><bold>GG!</bold> Sua mina subiu para o nível ${MineLevel.level(player)}."))
-    ActionBar.mined(player, blocks, xp)
   }
 
   /** Drag a book over the pickaxe to enchant it. */
