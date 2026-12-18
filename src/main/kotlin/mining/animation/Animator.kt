@@ -31,7 +31,7 @@ object Animator {
     }
     player.showEntity(plugin, display)
     owned.merge(player.uniqueId, 1, Int::plus)
-    val spin = Vector3d(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(4.0 + Math.random() * 6)
+    val spin = mining.mine.Random.rng.let { r -> Vector3d(r.nextDouble() - 0.5, r.nextDouble() - 0.5, r.nextDouble() - 0.5).normalize(4.0 + r.nextDouble() * 6) }
     debris += Debris(display, player.uniqueId, at, path, spin, life, size).also { it.keyframe(0.0, false) }
   }
 

@@ -27,7 +27,7 @@ abstract class Enchantment(
 
   fun chance(level: Int) = baseChance + chancePerLevel * level
 
-  fun roll(pickaxe: ItemStack) = Math.random() * 100 < chance(level(pickaxe))
+  fun roll(pickaxe: ItemStack) = mining.mine.Random.rng.nextDouble() * 100 < chance(level(pickaxe))
 
   fun icon(pickaxe: ItemStack) = ItemStack(material).apply {
     val level = level(pickaxe)

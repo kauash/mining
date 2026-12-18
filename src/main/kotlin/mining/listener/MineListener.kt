@@ -59,25 +59,27 @@ object MineListener : Listener {
     val player = event.player
     val pickaxe = player.inventory.itemInMainHand
     val mine = MineManager.mine(player)
-    if (!Pickaxe.isPickaxe(pickaxe) || !mine.contains(event.block)) {
+    val b = event.block
+    if (!Pickaxe.isPickaxe(pickaxe) || b.world != mine.world || !mine.contains(b.x, b.y, b.z)) {
       event.isCancelled = player.gameMode != GameMode.CREATIVE
       return
     }
     event.isCancelled = true
-    val broken = mine.breakAll(listOf(event.block)).toMutableList()
+    var count = if (mine.breakAt(b.x, b.y, b.z, Hits(1))) 1 else 0
     for (it in areas) {
       if (!it.roll(pickaxe)) continue
-      val hit = mine.breakAll(it.area(mine, event.block))
-      it.effect(player, event.block, hit)
-      broken += hit
+      val hit = mine.breakAll(b.x, b.y, b.z, it.shape(mine, b.x, b.y, b.z), Hits())
+      it.effect(player, b.location, hit)
+      count += hit.size
     }
+    mine.refillIfNeeded()
 
-    if (Math.random() < BOOK_CHANCE) {
-      val enchantment = EnchantmentManager.registry.values.random()
+    if (Random.chance(BOOK_CHANCE)) {
+      val enchantment = EnchantmentManager.registry.values.random(Random.rng)
       player.inventory.addItem(EnchantmentBook.create(enchantment)).values.forEach { player.world.dropItem(player.location, it) }
       player.sendMessage(mm("${enchantment.color}+1 livro de ${enchantment.name}."))
     }
-    if (MineLevel.addXp(player, broken.size)) {
+    if (MineLevel.addXp(player, count)) {
       mine.tier = MineLevel.tier(player)
       player.sendMessage(mm("<light_purple><bold>GG!</bold> Sua mina subiu para o nível ${MineLevel.level(player)}."))
     }

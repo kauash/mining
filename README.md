@@ -17,7 +17,7 @@ and pickaxe enchantments turn the blocks into effects that fly, spin and fall.
 
 ## Quick start
 
-Requires Java 21 and a Paper 1.21.11+ server.
+Requires Java 21 and a Paper 1.21.11 server. The plugin writes blocks with server internals, so it is built for this exact version.
 
 [Download the latest release](https://github.com/kauash/mining/releases/latest) and copy `Mining-1.0.0.jar` to `plugins/`.
 
