@@ -8,13 +8,14 @@ import org.bukkit.*
 import org.bukkit.command.*
 import org.bukkit.entity.*
 
-/** /mina reset and /mine book <player> <book> <amount>. */
+/** /mina reset, /mine book <player> <book> <amount> and /mine start <enchant>. */
 object MineCommand : TabExecutor {
 
   override fun onCommand(sender: CommandSender, command: Command, label: String, args: Array<out String>): Boolean {
     when (args.getOrNull(0)?.lowercase()) {
       "reset" -> (sender as? Player)?.let { MineManager.mine(it).fill() }
       "book" -> book(sender, label, args)
+      "start" -> start(sender, args)
       else -> sender.sendMessage(mm("<red>Use: /$label reset."))
     }
     return true
@@ -30,9 +31,20 @@ object MineCommand : TabExecutor {
     sender.sendMessage(mm("${enchantment.color}Você enviou o encantamento ${enchantment.name} <bold>$amount</bold> para o jogador ${target.name} com sucesso!"))
   }
 
+  /** Plays an area enchant on the block the player is looking at. */
+  private fun start(sender: CommandSender, args: Array<out String>) {
+    val player = sender as? Player ?: return
+    if (!player.hasPermission("mine.admin")) return
+    val enchantment = args.getOrNull(1)?.let { EnchantmentManager[it] } as? AreaEnchantment
+      ?: return player.sendMessage(mm("<red>Use: /mine start <${EnchantmentManager.registry.keys.joinToString("|")}>."))
+    val block = player.getTargetBlockExact(64) ?: return player.sendMessage(mm("<red>Olhe para um bloco da mina."))
+    val mine = MineManager.mine(player)
+    enchantment.effect(block, mine.breakAll(enchantment.area(mine, block) + block))
+  }
+
   override fun onTabComplete(sender: CommandSender, command: Command, alias: String, args: Array<out String>) = when (args.size) {
-    1 -> listOf("reset", "book")
-    2 -> Bukkit.getOnlinePlayers().map { it.name }
+    1 -> listOf("reset", "book", "start")
+    2 -> if (args[0] == "start") EnchantmentManager.registry.keys.toList() else Bukkit.getOnlinePlayers().map { it.name }
     3 -> EnchantmentManager.registry.keys.toList()
     else -> emptyList()
   }.filter { it.startsWith(args.last(), true) }

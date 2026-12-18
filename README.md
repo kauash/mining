@@ -25,6 +25,7 @@ Flying blocks use a small rigid body engine (`mine.physics`) rendered with block
 | `/mina reset` | Refill your mine |
 | `/prestigio` | Grow the mine at level 10 |
 | `/mine book <player> <book> <amount>` | Give enchant books (`mine.admin`) |
+| `/mine start <enchant>` | Play an enchant on the block you look at (`mine.admin`) |
 
 ## Packages
 

@@ -33,7 +33,7 @@ abstract class Enchantment(
     val level = level(pickaxe)
     editMeta {
       it.displayName(mm("$color$name <gray>[${"%.1f".format(chance(level))}%]"))
-      it.lore(description.map { line -> mm("<white>$line") } + mm("") + mm("<white>Nível: <gray>$level/$MAX_LEVEL"))
+      it.lore(description.map { line -> mm("<gray>$line") } + mm("") + mm(" <white>Nível: <gray>$level/$MAX_LEVEL") + mm(""))
       it.addItemFlags(*ItemFlag.entries.toTypedArray())
     }
   }
