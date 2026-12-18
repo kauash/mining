@@ -13,7 +13,6 @@ repositories {
 dependencies {
   compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
   compileOnly(kotlin("stdlib"))
-  compileOnly(files("../debris/build/libs/Debris-1.0.0.jar"))
 }
 
 kotlin { jvmToolchain(21) }

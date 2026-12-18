@@ -2,7 +2,6 @@ name: Mine
 version: ${version}
 main: mine.MinePlugin
 api-version: '1.21'
-depend: [Debris]
 libraries:
   - org.jetbrains.kotlin:kotlin-stdlib:2.4.0
 commands:
