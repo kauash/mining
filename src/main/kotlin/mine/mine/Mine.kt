@@ -33,8 +33,9 @@ class Mine(val world: World, private val centerX: Int, val radius: Int) {
     return inside
   }
 
-  /** True when the wall of this size is already in the world. */
-  val built get() = world.getBlockAt(centerX + radius + 1, bottom, 0).type == Material.BEDROCK
+  /** True when the wall of this size is in the world and the edge inside it is not a wall of a smaller mine. */
+  val built get() = world.getBlockAt(centerX + radius + 1, bottom, 0).type == Material.BEDROCK &&
+    world.getBlockAt(centerX + radius, bottom, 0).type != Material.BEDROCK
 
   /** Walls, floor and the platform around the mine, then the ores. */
   fun build() {
